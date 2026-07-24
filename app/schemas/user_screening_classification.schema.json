@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heapy.local/schemas/user-screening-classification.schema.json",
+  "$id": "https://heapy.local/schemas/user_screening_classification.schema.json",
   "title": "Users 건강검진 기록 판정 결과",
   "description": "검증된 사용자 건강검진 기록을 공식 국가건강검진 규칙으로 분류한 결과",
   "type": "object",

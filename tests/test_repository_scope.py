@@ -18,8 +18,18 @@ class RepositoryScopeTest(unittest.TestCase):
             "database/seeds/010_source_registry.sql",
             "database/seeds/020_screening_dictionary.sql",
             "database/seeds/025_labs_item_master.sql",
+            "app/domain/health_screening/classifier.py",
+            "app/domain/health_screening/constants.py",
+            "app/domain/health_screening/expressions.py",
+            "app/domain/health_screening/normalizers.py",
+            "app/domain/health_screening/data/"
+            "2026-01-07__MOHW-2026-6__screening-regulation.json",
+            "app/schemas/health_screening.py",
+            "app/schemas/user_screening_classification.schema.json",
+            "app/services/health_screening_service.py",
+            "app/routers/health_screening.py",
+            "app/main.py",
             "scripts/classify_user_screening.py",
-            "knowledge/schemas/user-screening-classification.schema.json",
         )
         for relative_path in required:
             with self.subTest(path=relative_path):
@@ -39,6 +49,17 @@ class RepositoryScopeTest(unittest.TestCase):
             with self.subTest(forbidden=forbidden):
                 self.assertNotIn(forbidden, sql)
 
+    def test_domain_has_no_fastapi_rag_or_vector_dependency(self):
+        domain_source = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in sorted(
+                (ROOT / "app/domain/health_screening").glob("*.py")
+            )
+        ).lower()
+        for forbidden in ("fastapi", "pinecone", "embedding", "vector_search"):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, domain_source)
+
     def test_unrelated_product_directories_are_absent(self):
         for directory in (
             "guidance_api",
@@ -54,4 +75,3 @@ class RepositoryScopeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

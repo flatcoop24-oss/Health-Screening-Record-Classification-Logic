@@ -1,27 +1,18 @@
-import importlib.util
 import json
 import unittest
 from pathlib import Path
 
+from app.domain.health_screening.classifier import UserScreeningClassifier
+from app.domain.health_screening.constants import ITEM_TARGETS
+
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts/classify_user_screening.py"
-
-spec = importlib.util.spec_from_file_location(
-    "classify_user_screening",
-    SCRIPT,
-)
-classify_user_screening = importlib.util.module_from_spec(spec)
-assert spec and spec.loader
-spec.loader.exec_module(classify_user_screening)
 
 
 class UserScreeningClassificationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.classifier = (
-            classify_user_screening.UserScreeningClassifier.from_path()
-        )
+        cls.classifier = UserScreeningClassifier.from_path()
 
     def record(self, item_code, **overrides):
         value = {
@@ -45,7 +36,7 @@ class UserScreeningClassificationTest(unittest.TestCase):
             set(self.classifier.profiles),
             set(self.classifier.items)
             & (
-                set(classify_user_screening.ITEM_TARGETS)
+                set(ITEM_TARGETS)
                 | {
                     "HEPATITIS_B_SURFACE_ANTIGEN",
                     "HEPATITIS_B_SURFACE_ANTIBODY",
@@ -58,7 +49,7 @@ class UserScreeningClassificationTest(unittest.TestCase):
         schema = json.loads(
             (
                 ROOT
-                / "knowledge/schemas/user-screening-classification.schema.json"
+                / "app/schemas/user_screening_classification.schema.json"
             ).read_text(encoding="utf-8")
         )
         records = (
@@ -125,7 +116,7 @@ class UserScreeningClassificationTest(unittest.TestCase):
             "POSITIVE_4",
         ):
             self.assertIn(
-                f"'URINE_PROTEIN', 'ANY'",
+                "'URINE_PROTEIN', 'ANY'",
                 sql,
             )
             self.assertIn(f"'{code}'", sql)

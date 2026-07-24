@@ -64,7 +64,10 @@
 
 | 파일 | 역할 |
 |---|---|
-| `scripts/classify_user_screening.py` | JSONL 배치 판정 및 애플리케이션 참조 구현 |
+| `app/domain/health_screening/classifier.py` | FastAPI·RAG와 분리된 순수 판정 엔진 |
+| `app/services/health_screening_service.py` | 애플리케이션 입력 검증 및 판정 호출 |
+| `app/routers/health_screening.py` | 메인 FastAPI 서비스용 선택적 Router |
+| `scripts/classify_user_screening.py` | JSONL 배치 판정 CLI 어댑터 |
 | `database/migrations/000_extensions.sql` | UUID 생성을 위한 최소 PostgreSQL 확장 |
 | `database/migrations/010_source_provenance.sql` | 공식 규칙 문서 버전 추적용 내부 provenance |
 | `database/migrations/050_screening_dictionary.sql` | 항목·별칭·규칙 세트·판정 함수 |
@@ -73,7 +76,7 @@
 | `database/migrations/075_user_screening_classification.sql` | DB 보호 함수와 읽기 전용 View |
 | `database/migrations/076_normalize_urine_protein_rules.sql` | 기존 DB의 요단백 기호 규칙을 표준 코드로 변환 |
 | `database/seeds/*.sql` | 공식 출처·판정 규칙·LABS Item Master Seed |
-| `knowledge/schemas/user-screening-classification.schema.json` | 판정 결과 공유 계약 |
+| `app/schemas/user_screening_classification.schema.json` | 판정 결과 공유 계약 |
 | `tests/test_user_screening_classification.py` | 경계값·오류 경로 테스트 |
 | `tests/test_repository_scope.py` | VDB·RAG·API 비의존성 검사 |
 | `tests/sql/user_screening_classification_integration.sql` | 실제 PostgreSQL 통합 테스트 |
